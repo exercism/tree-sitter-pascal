@@ -726,3 +726,117 @@ end;
     (block
       (kBegin)
       (kEnd))))
+
+===
+Subrange types
+===
+
+type
+  TDigit = 1..9;
+  TLower = 'a'..'z';
+  TSigned = -128..127;
+  TColorRange = Red..Blue;
+  TIndex = Low(TArr)..High(TArr);
+
+var
+  row: 0..7;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (range
+          (literalNumber)
+          (literalNumber))))
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (range
+          (literalString)
+          (literalString))))
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (range
+          (literalNumber)
+          (literalNumber))))
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (range
+          (identifier)
+          (identifier))))
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (range
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))))
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (range
+          (literalNumber)
+          (literalNumber))))))
+
+===
+Record with no semicolon after the last field
+===
+
+type
+  TOperation = record
+    bit    : integer;
+    action : string
+  end;
+  TPoint = record x, y: integer end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (declString
+              (kString))))
+        (kEnd)))
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (kEnd)))))

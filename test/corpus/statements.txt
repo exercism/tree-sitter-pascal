@@ -763,3 +763,39 @@ end;
         (goto (kGoto) (identifier))
         (kEnd))
       (kEnd))))
+
+===
+case with otherwise (fpc)
+===
+
+procedure Main;
+begin
+  case a of
+    1: b;
+    otherwise c;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (case
+        (kCase)
+        (identifier)
+        (kOf)
+        (caseCase
+          (caseLabel
+            (literalNumber))
+          (statement
+            (identifier)))
+        (kOtherwise)
+        (statement
+          (identifier))
+        (kEnd))
+      (kEnd))))

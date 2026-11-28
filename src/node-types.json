@@ -5,7 +5,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "arrInitializer",
@@ -592,6 +592,10 @@
         },
         {
           "type": "kOf",
+          "named": true
+        },
+        {
+          "type": "kOtherwise",
           "named": true
         },
         {
@@ -3560,6 +3564,10 @@
           },
           {
             "type": "kOr",
+            "named": true
+          },
+          {
+            "type": "kPow",
             "named": true
           },
           {
@@ -7518,6 +7526,10 @@
           "named": true
         },
         {
+          "type": "range",
+          "named": true
+        },
+        {
           "type": "typeref",
           "named": true
         }
@@ -8288,7 +8300,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "identifier",
@@ -8687,6 +8700,10 @@
     "named": true
   },
   {
+    "type": "kOtherwise",
+    "named": true
+  },
+  {
     "type": "kOut",
     "named": true
   },
@@ -8708,6 +8725,10 @@
   },
   {
     "type": "kPlatform",
+    "named": true
+  },
+  {
+    "type": "kPow",
     "named": true
   },
   {
@@ -8916,6 +8937,7 @@
   },
   {
     "type": "pp",
-    "named": true
+    "named": true,
+    "extra": true
   }
 ]

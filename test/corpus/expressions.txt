@@ -312,3 +312,51 @@ end;
             (identifier))))
 
       (kEnd))))
+
+===
+Power operator (fpc)
+===
+
+procedure Main;
+begin
+  a := x ** 2 + y ** 2;
+  b := a div 10 ** (n - 1);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprBinary
+          (exprBinary
+            (identifier)
+            (kPow)
+            (literalNumber))
+          (kAdd)
+          (exprBinary
+            (identifier)
+            (kPow)
+            (literalNumber))))
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprBinary
+          (identifier)
+          (kDiv)
+          (exprBinary
+            (literalNumber)
+            (kPow)
+            (exprParens
+              (exprBinary
+                (identifier)
+                (kSub)
+                (literalNumber))))))
+      (kEnd))))

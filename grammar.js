@@ -206,7 +206,7 @@ function statements(trailing) {
 			repeat($.caseCase),
 			optional(tr($,'caseCase')),
 			optional(seq(
-				$.kElse,
+				choice($.kElse, ...enable_if(fpc, $.kOtherwise)),
 				optional(':'),
 				optional(tr($,'_statements'))
 			)),
@@ -502,6 +502,9 @@ module.exports = grammar({
 			op.infix(3, $._expr, $.kAnd, $._expr),
 			op.infix(3, $._expr, $.kShl, $._expr),
 			op.infix(3, $._expr, $.kShr, $._expr),
+
+			// `**` is the power operator, with the same precedence as `not`.
+			...enable_if(fpc, op.infix(4, $._expr, $.kPow, $._expr)),
 		),
 
 		exprUnary:       $ => choice(
@@ -522,6 +525,7 @@ module.exports = grammar({
 
 		type:            $ => pp($,choice(
 			$.typeref,
+			alias($._subrange, $.range),
 			$.declMetaClass,
 			$.declEnum,
 			$.declSet,
@@ -586,12 +590,33 @@ module.exports = grammar({
 		literalNumber:   $ => choice($._literalInt, $._literalFloat),
 		_literalInt:     $ => choice(
 			token.immediate(/[-+]?[0-9]+/),
-			token.immediate(/\$[a-fA-F0-9]+/)
+			token.immediate(/\$[a-fA-F0-9]+/),
+			token.immediate(/%[01]+/),
+			token.immediate(/&[0-7]+/)
 		),
 		_literalFloat:   $ => prec(10, /[-+]?[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/),
 
 		range:           $ => seq(
 			$._expr, '..', $._expr
+		),
+
+		// Subrange type, e.g. `1..9`, `'a'..'z'` or `Low(T)..High(T)`.
+		// The lower bound is restricted to forms that can't start a type
+		// name or an enum declaration, so that the parser can tell them apart.
+		_subrange:       $ => seq(
+			choice(
+				$._literal,
+				$.identifier,
+				alias($._subrangeCall, $.exprCall),
+				alias($._subrangeNeg, $.exprUnary),
+			),
+			'..', $._expr
+		),
+		_subrangeCall:   $ => seq(
+			field('entity', $.identifier), '(', field('args', $.exprArgs), ')'
+		),
+		_subrangeNeg:    $ => seq(
+			field('operator', $.kSub), field('operand', choice($.literalNumber, $.identifier))
 		),
 
 		// DEFINITIONS --------------------------------------------------------
@@ -797,15 +822,25 @@ module.exports = grammar({
 			optional($._classDeclarations)
 		),
 
-		_declFields:     $ => repeat1($.declField),
+		// The semicolon after the last field is optional, e.g.
+		//     TFoo = record a: integer; b: string end;
+		_declFields:     $ => choice(
+			prec.right(seq(repeat1($.declField), optional(alias($._declFieldLast, $.declField)))),
+			alias($._declFieldLast, $.declField)
+		),
 
 		declField:       $ =>  seq(
 			...enable_if(rtti, optional($.rttiAttributes)),
+			$._declFieldBody, ';'
+		),
+
+		_declFieldLast:  $ =>  $._declFieldBody,
+
+		_declFieldBody:  $ =>  seq(
 			field('name', delimited1($.identifier)),
 			':',
 			field('type', $.type),
 			field('defaultValue', optional($.defaultValue)),
-			';'
 		),
 
 		declProp:        $ => seq(
@@ -1010,7 +1045,7 @@ module.exports = grammar({
 		),
 
 		// array initializer
-		arrInitializer:  $ => prec(1,seq('(', delimited1($._initializer), ')')),
+		arrInitializer:  $ => prec(1,seq('(', delimited($._initializer), ')')),
 
 		// TERMINAL SYMBOLS ----------------------------------------------------
 
@@ -1079,6 +1114,7 @@ module.exports = grammar({
 		kAdd:              $ => '+',
 		kSub:              $ => '-',
 		kMul:              $ => '*',
+		kPow:              $ => '**', // Freepascal
 		kFdiv:             $ => '/',
 		kAt:               $ => '@',
 		kHat:              $ => '^',
@@ -1105,6 +1141,7 @@ module.exports = grammar({
 		kIf:               $ => /[iI][fF]/,
 		kThen:             $ => /[tT][hH][eE][nN]/,
 		kElse:             $ => /[eE][lL][sS][eE]/,
+		kOtherwise:        $ => /[oO][tT][hH][eE][rR][wW][iI][sS][eE]/, // Freepascal
 		kDo:               $ => /[dD][oO]/,
 		kWhile:            $ => /[wW][hH][iI][lL][eE]/,
 		kRepeat:           $ => /[rR][eE][pP][eE][aA][tT]/,

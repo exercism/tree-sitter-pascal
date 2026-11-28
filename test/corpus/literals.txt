@@ -174,3 +174,71 @@ const
           (literalNumber)
           (kAdd)
           (literalNumber))))))
+
+===
+Binary and octal integers (fpc)
+===
+
+procedure Main;
+begin
+  a := %1111111;
+  b := &17;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (literalNumber))
+      (assignment
+        (identifier)
+        (kAssign)
+        (literalNumber))
+      (kEnd))))
+
+===
+Empty array initializer (fpc)
+===
+
+var
+  a: TIntArray = ();
+  b: array of array of integer = (());
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (identifier)))
+      (defaultValue
+        (kEq)
+        (arrInitializer)))
+    (declVar
+      (identifier)
+      (type
+        (declArray
+          (kArray)
+          (kOf)
+          (type
+            (declArray
+              (kArray)
+              (kOf)
+              (type
+                (typeref
+                  (identifier)))))))
+      (defaultValue
+        (kEq)
+        (arrInitializer
+          (arrInitializer))))))
