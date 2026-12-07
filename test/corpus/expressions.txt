@@ -360,3 +360,32 @@ end;
                 (kSub)
                 (literalNumber))))))
       (kEnd))))
+
+===
+Free Pascal shift operators
+===
+
+procedure Main;
+begin
+  a << b;
+  a >> b;
+  x := TList<TList<Integer>>.Create;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc (kProcedure) (identifier))
+    (block
+      (kBegin)
+      (statement (exprBinary (identifier) (kShl) (identifier)))
+      (statement (exprBinary (identifier) (kShr) (identifier)))
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprDot
+          (exprTpl (identifier) (kLt) (exprTpl (identifier) (kLt) (identifier) (kGt)) (kGt))
+          (kDot)
+          (identifier)))
+      (kEnd))))

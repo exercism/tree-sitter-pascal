@@ -1128,8 +1128,9 @@ module.exports = grammar({
 		kDiv:              $ => /[dD][iI][vV]/,
 		kMod:              $ => /[mM][oO][dD]/,
 		kAnd:              $ => /[aA][nN][dD]/,
-		kShl:              $ => /[sS][hH][lL]/,
-		kShr:              $ => /[sS][hH][rR]/,
+		kShl:              $ => choice(/[sS][hH][lL]/, ...enable_if(fpc, '<<')), // Freepascal
+		// Freepascal. The blank after `>>` keeps `A<B<C>>.D` closing two generics.
+		kShr:              $ => choice(/[sS][hH][rR]/, ...enable_if(fpc, token(seq('>>', /[ \t\r\n]/)))),
 		kNot:              $ => /[nN][oO][tT]/,
 		kIs:               $ => /[iI][sS]/,
 		kAs:               $ => /[aA][sS]/,
