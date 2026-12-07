@@ -242,3 +242,20 @@ var
         (kEq)
         (arrInitializer
           (arrInitializer))))))
+
+===
+Integers with digit separators
+===
+
+const
+  a = 1_000_000;
+  b = $FF_FF;
+  c = %1010_1010;
+
+---
+
+(root
+  (declConsts (kConst)
+    (declConst (identifier) (defaultValue (kEq) (literalNumber)))
+    (declConst (identifier) (defaultValue (kEq) (literalNumber)))
+    (declConst (identifier) (defaultValue (kEq) (literalNumber)))))

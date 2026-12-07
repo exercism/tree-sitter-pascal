@@ -155,7 +155,7 @@ function statements(trailing) {
 
 		[rn('foreach'),     $ => seq(
 			$.kFor,
-			field('iterator', $._expr), $.kIn,
+			field('iterator', choice($._expr, $.varAssignDef)), $.kIn,
 			field('iterable', $._expr), $.kDo,
 			field('body', lastStatement($))
 		)],
@@ -589,9 +589,9 @@ module.exports = grammar({
 		literalChar:     $ => seq('#', $._literalInt),
 		literalNumber:   $ => choice($._literalInt, $._literalFloat),
 		_literalInt:     $ => choice(
-			token.immediate(/[-+]?[0-9]+/),
-			token.immediate(/\$[a-fA-F0-9]+/),
-			token.immediate(/%[01]+/),
+			token.immediate(/[-+]?[0-9][0-9_]*/),
+			token.immediate(/\$[a-fA-F0-9][a-fA-F0-9_]*/),
+			token.immediate(/%[01][01_]*/),
 			token.immediate(/&[0-7]+/)
 		),
 		_literalFloat:   $ => prec(10, /[-+]?[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/),
