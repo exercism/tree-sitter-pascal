@@ -5849,6 +5849,16 @@
     "fields": {}
   },
   {
+    "type": "kShl",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "kShr",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "label",
     "named": true,
     "fields": {},
@@ -8295,6 +8305,10 @@
     "named": false
   },
   {
+    "type": "<<",
+    "named": false
+  },
+  {
     "type": "[",
     "named": false
   },
@@ -8813,14 +8827,6 @@
   },
   {
     "type": "kSet",
-    "named": true
-  },
-  {
-    "type": "kShl",
-    "named": true
-  },
-  {
-    "type": "kShr",
     "named": true
   },
   {

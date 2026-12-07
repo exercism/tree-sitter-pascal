@@ -9326,12 +9326,42 @@
       "value": "[aA][nN][dD]"
     },
     "kShl": {
-      "type": "PATTERN",
-      "value": "[sS][hH][lL]"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[sS][hH][lL]"
+        },
+        {
+          "type": "STRING",
+          "value": "<<"
+        }
+      ]
     },
     "kShr": {
-      "type": "PATTERN",
-      "value": "[sS][hH][rR]"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[sS][hH][rR]"
+        },
+        {
+          "type": "TOKEN",
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ">>"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[ \\t\\r\\n]"
+              }
+            ]
+          }
+        }
+      ]
     },
     "kNot": {
       "type": "PATTERN",
